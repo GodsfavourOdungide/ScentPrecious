@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Scent & Melanin — ScentPrecious | Fragrance Guide</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #0e0a06;
+        --cream: #f7f0e6;
+        --bronze: #b87333;
+        --warm-white: #fdf8f2;
+        --muted: #8c7b6b;
+        --deep: #1c1410;
+        --gold-light: #e8c97a;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #1a1209;
+        font-family: "Jost", sans-serif;
+        color: var(--cream);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+      }
+
+      /* ebook container - responsive scaling, similar feel */
+      .ebook {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      /* page style — each page feels like a spread */
+      .page {
+        background: var(--ink);
+        width: 100%;
+        max-width: 794px;
+        min-height: auto;
+        position: relative;
+        border-radius: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.4);
+        transition: transform 0.2s ease;
+      }
+
+      /* COVER */
+      .cover {
+        background: var(--ink);
+      }
+
+      .cover-top {
+        display: flex;
+        flex-direction: column;
+      }
+
+      @media (min-width: 680px) {
+        .cover-top {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          min-height: 580px;
+        }
+      }
+
+      .cover-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 2rem 2rem 2rem;
+        z-index: 2;
+      }
+
+      @media (min-width: 680px) {
+        .cover-left {
+          padding: 80px 48px 60px 68px;
+        }
+      }
+
+      .cover-eyebrow {
+        font-family: "Jost", sans-serif;
+        font-weight: 300;
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin-bottom: 28px;
+      }
+
+      .cover-title {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 300;
+        font-size: clamp(48px, 8vw, 68px);
+        line-height: 1;
+        color: var(--warm-white);
+        letter-spacing: -1px;
+      }
+
+      .cover-title em {
+        font-style: italic;
+        color: var(--gold-light);
+      }
+
+      .cover-divider {
+        width: 40px;
+        height: 1px;
+        background: var(--bronze);
+        margin: 24px 0;
+      }
+
+      .cover-subtitle {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 16px;
+        color: rgba(247, 240, 230, 0.55);
+        line-height: 1.65;
+        max-width: 280px;
+      }
+
+      .brand-byline {
+        margin-top: 36px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--bronze);
+      }
+
+      .cover-right {
+        position: relative;
+        min-height: 340px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #2b1a0a, #140c05);
+      }
+
+      @media (min-width: 680px) {
+        .cover-right {
+          min-height: auto;
+        }
+      }
+
+      /* artistic gradient overlay to replace missing image, maintaining the same mood */
+      .cover-art-placeholder {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(184, 115, 51, 0.25) 0%,
+          rgba(14, 10, 6, 0.8) 90%
+        );
+        z-index: 0;
+      }
+
+      .cover-art-texture {
+        position: absolute;
+        inset: 0;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" opacity="0.15"><path fill="none" stroke="%23B87333" stroke-width="0.8" d="M100,100 L700,100 M100,200 L700,200 M100,300 L700,300 M100,400 L700,400 M100,500 L700,500 M200,50 L200,550 M400,50 L400,550 M600,50 L600,550"/><circle cx="400" cy="300" r="80" stroke="%23E8C97A" fill="none" stroke-width="0.5"/><path d="M300,250 L500,250 L500,350 L300,350 Z" stroke="%23E8C97A" fill="none" stroke-width="0.6"/></svg>');
+        background-size: cover;
+        opacity: 0.2;
+        mix-blend-mode: overlay;
+      }
+
+      .cover-right::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, #0e0a06 0%, transparent 45%);
+        z-index: 2;
+      }
+
+      .cover-right::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(184, 115, 51, 0.07);
+        z-index: 2;
+      }
+
+      .brand-stamp {
+        position: absolute;
+        bottom: 24px;
+        right: 20px;
+        z-index: 4;
+        text-align: right;
+      }
+
+      @media (min-width: 680px) {
+        .brand-stamp {
+          bottom: 32px;
+          right: 24px;
+        }
+      }
+
+      .brand-stamp-name {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 21px;
+        font-weight: 300;
+        color: var(--gold-light);
+        letter-spacing: 1px;
+      }
+
+      .brand-stamp-line {
+        width: 100%;
+        height: 1px;
+        background: rgba(232, 201, 122, 0.35);
+        margin-top: 6px;
+      }
+
+      .cover-bottom {
+        background: var(--bronze);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      @media (min-width: 680px) {
+        .cover-bottom {
+          padding: 16px 68px;
+        }
+      }
+
+      .cover-bottom-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .cover-bottom-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(14, 10, 6, 0.35);
+      }
+
+      /* PAGE 2 — SCIENCE */
+      .science {
+        background: var(--warm-white);
+        color: var(--ink);
+        padding: 2rem 1.5rem;
+      }
+
+      @media (min-width: 680px) {
+        .science {
+          padding: 68px;
+        }
+      }
+
+      .page-marker {
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin-bottom: 36px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .page-marker::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(184, 115, 51, 0.25);
+      }
+
+      .section-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 300;
+        font-size: clamp(32px, 5vw, 46px);
+        line-height: 1.1;
+        color: var(--deep);
+      }
+
+      .section-heading em {
+        font-style: italic;
+        color: var(--bronze);
+      }
+
+      .section-intro {
+        font-size: 13.5px;
+        line-height: 1.8;
+        color: #4a3728;
+        max-width: 560px;
+        margin-top: 18px;
+        margin-bottom: 36px;
+      }
+
+      .pull-quote {
+        border-left: 3px solid var(--bronze);
+        padding: 14px 22px;
+        margin: 0 0 36px;
+        background: rgba(184, 115, 51, 0.06);
+      }
+
+      .pull-quote p {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--deep);
+      }
+
+      .fact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 36px;
+      }
+
+      @media (min-width: 540px) {
+        .fact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .fact-card {
+        padding: 22px;
+        border: 1px solid rgba(184, 115, 51, 0.2);
+        background: #fdf8f2;
+      }
+
+      .fact-number {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 36px;
+        font-weight: 300;
+        color: var(--bronze);
+        line-height: 1;
+        margin-bottom: 5px;
+      }
+
+      .fact-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 9px;
+      }
+
+      .fact-desc {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: #4a3728;
+      }
+
+      .skin-science-block {
+        background: var(--deep);
+        color: var(--cream);
+        padding: 26px 30px;
+      }
+
+      .skin-science-block h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 400;
+        font-size: 19px;
+        color: var(--gold-light);
+        margin-bottom: 10px;
+      }
+
+      .skin-science-block p {
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: rgba(247, 240, 230, 0.75);
+      }
+
+      /* PAGE 3 — GUIDE */
+      .guide {
+        background: var(--deep);
+        color: var(--cream);
+        padding: 2rem 1.5rem;
+      }
+
+      @media (min-width: 680px) {
+        .guide {
+          padding: 68px;
+        }
+      }
+
+      .guide .page-marker {
+        color: var(--gold-light);
+      }
+
+      .guide .page-marker::after {
+        background: rgba(232, 201, 122, 0.2);
+      }
+
+      .guide .section-heading {
+        color: var(--warm-white);
+      }
+
+      .guide .section-heading em {
+        color: var(--gold-light);
+      }
+
+      .guide-intro {
+        font-size: 13.5px;
+        line-height: 1.8;
+        color: rgba(247, 240, 230, 0.65);
+        margin-top: 18px;
+        margin-bottom: 36px;
+        max-width: 540px;
+      }
+
+      .scent-row {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 0 20px;
+        align-items: start;
+        padding: 17px 0;
+        border-bottom: 1px solid rgba(232, 201, 122, 0.1);
+      }
+
+      .scent-row:first-of-type {
+        border-top: 1px solid rgba(232, 201, 122, 0.1);
+      }
+
+      .scent-index {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 300;
+        color: rgba(232, 201, 122, 0.3);
+        line-height: 1;
+        padding-top: 2px;
+      }
+
+      .scent-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 19px;
+        font-weight: 400;
+        color: var(--gold-light);
+        margin-bottom: 3px;
+      }
+
+      .scent-notes {
+        font-size: 9.5px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--bronze);
+        margin-bottom: 7px;
+      }
+
+      .scent-desc {
+        font-size: 12.5px;
+        line-height: 1.75;
+        color: rgba(247, 240, 230, 0.62);
+      }
+
+      .scent-brand {
+        display: inline-block;
+        margin-top: 7px;
+        font-size: 9.5px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: var(--bronze);
+        padding: 3px 9px;
+      }
+
+      .closing-strip {
+        margin-top: 36px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(232, 201, 122, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      @media (min-width: 560px) {
+        .closing-strip {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .closing-note {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 15px;
+        color: rgba(247, 240, 230, 0.42);
+        max-width: 380px;
+        line-height: 1.6;
+      }
+
+      .closing-brand {
+        text-align: right;
+      }
+
+      .closing-brand-name {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: 20px;
+        color: var(--bronze);
+      }
+
+      .closing-brand-tag {
+        font-size: 8px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(232, 201, 122, 0.3);
+        display: block;
+        margin-top: 3px;
+      }
+
+      /* responsive adjustments */
+      @media (max-width: 600px) {
+        body {
+          padding: 1rem 0.75rem;
+        }
+        .cover-bottom {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+        }
+        .cover-bottom-dot {
+          display: none;
+        }
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+          margin: 0;
+        }
+        .page {
+          page-break-after: always;
+          box-shadow: none;
+          max-width: 100%;
+        }
+        .ebook {
+          max-width: 100%;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ebook">
+      <!-- PAGE 1: COVER (identical design, now with abstract atmospheric gradient instead of missing src) -->
+      <div class="page cover">
+        <div class="cover-top">
+          <div class="cover-left">
+            <p class="cover-eyebrow">A Fragrance Guide for Melanin-Rich Skin</p>
+            <h1 class="cover-title">Scent &amp;<br /><em>Melanin</em></h1>
+            <div class="cover-divider"></div>
+            <p class="cover-subtitle">
+              Why your skin changes every perfume — and how to wear it like it
+              was made for you.
+            </p>
+            <p class="brand-byline">By ScentPrecious</p>
+          </div>
+          <div class="cover-right">
+            <!-- sophisticated abstract visual to maintain the luxurious feel without external image -->
+            <div class="cover-art-placeholder"></div>
+            <div class="cover-art-texture"></div>
+            <div class="brand-stamp">
+              <div class="brand-stamp-name">ScentPrecious</div>
+              <div class="brand-stamp-line"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cover-bottom">
+          <span class="cover-bottom-label">The Dark Skin Perfume Edit</span>
+          <span class="cover-bottom-dot"></span>
+          <span class="cover-bottom-label">Vol. I</span>
+          <span class="cover-bottom-dot"></span>
+          <span class="cover-bottom-label">Fragrance · Identity · Ritual</span>
+        </div>
+      </div>
+
+      <!-- PAGE 2: THE SCIENCE (exact content, responsive) -->
+      <div class="page science">
+        <div class="page-marker">The Truth Nobody Tells You</div>
+        <h2 class="section-heading">
+          Your skin <em>transforms</em><br />every fragrance.
+        </h2>
+        <p class="section-intro">
+          Most perfume advice was written for one skin type. But dark,
+          melanin-rich skin is warmer, often more moisturised, and reacts with
+          fragrance notes in ways that lighter skin simply does not. This is not
+          a limitation — it is your superpower.
+        </p>
+        <div class="pull-quote">
+          <p>
+            "Dark skin amplifies base notes. What smells faint on someone else
+            becomes deep, rich, and magnetic on you."
+          </p>
+        </div>
+        <div class="fact-grid">
+          <div class="fact-card">
+            <div class="fact-number">2×</div>
+            <div class="fact-label">Projection Power</div>
+            <div class="fact-desc">
+              Warm skin radiates heat, which lifts fragrance molecules into the
+              air. Your scent travels further and lingers longer.
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">Oud</div>
+            <div class="fact-label">Your Secret Weapon</div>
+            <div class="fact-desc">
+              Oud, musk, and amber notes fuse with melanin-rich skin chemistry
+              to create something entirely your own — impossible to replicate.
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">pH</div>
+            <div class="fact-label">The Chemistry Factor</div>
+            <div class="fact-desc">
+              Your skin's natural pH interacts with top notes faster, meaning
+              the heart and base of a perfume reveal sooner and more boldly.
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-number">Less</div>
+            <div class="fact-label">Is Always More</div>
+            <div class="fact-desc">
+              You need fewer sprays than most. One or two on warm pulse points
+              is enough. Over-applying is the only mistake to avoid.
+            </div>
+          </div>
+        </div>
+        <div class="skin-science-block">
+          <h3>Where to Apply for Maximum Effect</h3>
+          <p>
+            Inner wrists, the base of the throat, behind the knees, inside the
+            elbows. These pulse points emit heat continuously — they become your
+            diffuser. For lasting wear, apply to moisturised skin or over an
+            unscented body oil. Dry skin eats fragrance; hydrated skin holds it.
+          </p>
+        </div>
+      </div>
+
+      <!-- PAGE 3: YOUR SCENT GUIDE (exact matches from original) -->
+      <div class="page guide">
+        <div class="page-marker">Your Personal Fragrance Edit</div>
+        <h2 class="section-heading">
+          Five scents that <em>sing</em><br />on dark skin.
+        </h2>
+        <p class="guide-intro">
+          These are not just popular perfumes — they are specifically chosen for
+          how their notes interact with warm, melanin-rich skin. Each one
+          deepens beautifully with your body heat.
+        </p>
+        <div class="scent-row">
+          <div class="scent-index">01</div>
+          <div class="scent-body">
+            <div class="scent-name">Ramz Gold</div>
+            <div class="scent-notes">Oud · Saffron · Warm Amber</div>
+            <div class="scent-desc">
+              Rich and commanding. The saffron opens boldly on warm skin, then
+              settles into a deep amber-oud base that feels custom-blended.
+            </div>
+            <span class="scent-brand">Lattafa</span>
+          </div>
+        </div>
+        <div class="scent-row">
+          <div class="scent-index">02</div>
+          <div class="scent-body">
+            <div class="scent-name">Rose Malaki</div>
+            <div class="scent-notes">Rose · Musk · Sandalwood</div>
+            <div class="scent-desc">
+              A velvety rose that does not go powdery — it stays lush and warm.
+              Dark skin keeps the rose alive longer than it does on lighter
+              skin.
+            </div>
+            <span class="scent-brand">AlRehab</span>
+          </div>
+        </div>
+        <div class="scent-row">
+          <div class="scent-index">03</div>
+          <div class="scent-body">
+            <div class="scent-name">Dahn Al Oudh Muattar</div>
+            <div class="scent-notes">Pure Oud · Smoke · Resin</div>
+            <div class="scent-desc">
+              Not for the faint-hearted. On dark skin this becomes something
+              ancient and magnetic — a second skin that commands every room.
+            </div>
+            <span class="scent-brand">Ard Al Zaafaran</span>
+          </div>
+        </div>
+        <div class="scent-row">
+          <div class="scent-index">04</div>
+          <div class="scent-body">
+            <div class="scent-name">Asad</div>
+            <div class="scent-notes">Citrus · Vetiver · Vanilla Musk</div>
+            <div class="scent-desc">
+              The quiet confidence scent. Fresh top notes dry down into a warm
+              skin-like musk that barely leaves your skin — it becomes you.
+            </div>
+            <span class="scent-brand">Lattafa</span>
+          </div>
+        </div>
+        <div class="scent-row">
+          <div class="scent-index">05</div>
+          <div class="scent-body">
+            <div class="scent-name">Musk Maliki</div>
+            <div class="scent-notes">White Musk · Powder · Skin</div>
+            <div class="scent-desc">
+              A soft, intimate musk that amplifies your natural skin scent
+              rather than masking it. Effortless. Irresistible. Completely
+              personal.
+            </div>
+            <span class="scent-brand">Afnan</span>
+          </div>
+        </div>
+        <div class="closing-strip">
+          <p class="closing-note">
+            Your melanin is not a variable to work around. It is the ingredient
+            that makes every perfume yours and yours alone.
+          </p>
+          <div class="closing-brand">
+            <div class="closing-brand-name">ScentPrecious</div>
+            <span class="closing-brand-tag">Fragrance · Identity · Ritual</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
